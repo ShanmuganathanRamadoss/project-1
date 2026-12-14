@@ -62,6 +62,30 @@
         animation: enter 800ms cubic-bezier(.2,.8,.2,1) both;
       }
 
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 0.45rem;
+        margin-bottom: clamp(2.5rem, 6vw, 4rem);
+      }
+
+      nav a {
+        padding: 0.48rem 0.82rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 650;
+        text-decoration: none;
+        transition: 180ms ease;
+      }
+
+      nav a:hover, nav a[aria-current="page"] {
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--ink);
+      }
+
       .eyebrow {
         margin: 0 0 1.3rem;
         color: var(--aqua);
@@ -123,6 +147,11 @@
     <div class="orb orb--one"></div>
     <div class="orb orb--two"></div>
     <main>
+      <nav aria-label="Main navigation">
+        <a href="Hello%20World.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
       <p class="eyebrow">A tiny beginning</p>
       <h1>Hello, World!</h1>
       <p>Something beautiful starts with a first line. This is yours — bright, bold, and ready to become anything.</p>
