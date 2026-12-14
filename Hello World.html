@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A bright and polished Hello World page." />
+    <title>Hello, World!</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f7f3ff;
+        --muted: #cdc5e6;
+        --glass: rgba(23, 19, 45, 0.62);
+        --line: rgba(255, 255, 255, 0.18);
+        --purple: #9d7cff;
+        --pink: #fb72ba;
+        --aqua: #63e6e2;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 24px;
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 15% 20%, rgba(99, 230, 226, 0.26), transparent 28rem),
+          radial-gradient(circle at 88% 12%, rgba(251, 114, 186, 0.23), transparent 24rem),
+          radial-gradient(circle at 50% 100%, rgba(157, 124, 255, 0.28), transparent 30rem),
+          #100d22;
+      }
+
+      .orb {
+        position: fixed;
+        width: 220px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        filter: blur(2px);
+        opacity: 0.75;
+        pointer-events: none;
+        animation: drift 10s ease-in-out infinite alternate;
+      }
+
+      .orb--one { top: 10%; left: -70px; background: #63e6e2; }
+      .orb--two { right: -55px; bottom: 8%; background: #fb72ba; animation-delay: -4s; }
+
+      main {
+        position: relative;
+        width: min(720px, 100%);
+        padding: clamp(2rem, 7vw, 5rem);
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        background: var(--glass);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34), inset 0 1px rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(20px);
+        animation: enter 800ms cubic-bezier(.2,.8,.2,1) both;
+      }
+
+      .eyebrow {
+        margin: 0 0 1.3rem;
+        color: var(--aqua);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3.5rem, 12vw, 7.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.075em;
+        background: linear-gradient(120deg, #ffffff 18%, var(--aqua) 42%, var(--pink) 70%, #ffffff 95%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 5s linear infinite;
+      }
+
+      p {
+        max-width: 38rem;
+        margin: 1.6rem auto 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2.5vw, 1.17rem);
+        line-height: 1.7;
+      }
+
+      .sparkle {
+        display: inline-grid;
+        place-items: center;
+        width: 2.9rem;
+        height: 2.9rem;
+        margin-top: 2rem;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--pink);
+        font-size: 1.35rem;
+        animation: pulse 2.3s ease-in-out infinite;
+      }
+
+      @keyframes enter {
+        from { opacity: 0; transform: translateY(24px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes shimmer { to { background-position: 200% center; } }
+      @keyframes drift { to { transform: translate(36px, 45px) scale(1.15); } }
+      @keyframes pulse { 50% { transform: scale(1.14) rotate(12deg); box-shadow: 0 0 26px rgba(251, 114, 186, 0.5); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb--one"></div>
+    <div class="orb orb--two"></div>
+    <main>
+      <p class="eyebrow">A tiny beginning</p>
+      <h1>Hello, World!</h1>
+      <p>Something beautiful starts with a first line. This is yours — bright, bold, and ready to become anything.</p>
+      <span class="sparkle" aria-label="sparkle">✦</span>
+    </main>
+  </body>
+</html>
